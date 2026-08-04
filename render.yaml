@@ -1,0 +1,24 @@
+services:
+  # 1. Express Backend Service
+  - type: web
+    name: travel-planner-backend
+    env: node
+    plan: free
+    buildCommand: npm install --prefix server
+    startCommand: node server/server.js
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: GEMINI_API_KEY
+        sync: false # User will set this in Render Dashboard
+      - key: CLIENT_ORIGIN
+        value: '*' # Or set to your static site URL later
+
+  # 2. React Frontend Static Site
+  - type: static
+    name: travel-planner-frontend
+    buildCommand: npm install --prefix frontend && npm run build --prefix frontend
+    publishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://travel-planner-backend.onrender.com/api # Replace with your actual backend URL after creation

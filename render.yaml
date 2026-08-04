@@ -3,6 +3,7 @@ services:
   - type: web
     name: travel-planner-backend
     runtime: node
+    plan: free # Explicitly set to the free tier to avoid requiring credit card information
     buildCommand: npm install --prefix server
     startCommand: node server/server.js
     envVars:

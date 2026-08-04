@@ -15,7 +15,7 @@ services:
         value: '*' # Or set to your static site URL later
 
   # 2. React Frontend Static Site
-  - type: static
+  - type: static_site
     name: travel-planner-frontend
     buildCommand: npm install --prefix frontend && npm run build --prefix frontend
     publishPath: frontend/dist

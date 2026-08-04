@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import type { SavedItinerary } from './types';
 
-const API_BASE = 'http://localhost:3001/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 const POPULAR_DESTINATIONS = ['Paris', 'Tokyo', 'Rome', 'New York', 'London', 'Bali', 'Sydney', 'Cairo', 'Mumbai', 'Swiss Alps', 'Phuket', 'Dubai', 'Maldives', 'Vancouver', 'Seoul', 'Rio de Janeiro', 'Cape Town'];
 

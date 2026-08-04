@@ -13,6 +13,10 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({ status: 'healthy', message: 'AeroPlan AI Travel Planner API is running successfully.' });
+});
+
 // Session storage or local override for Gemini API Key
 let geminiApiKey = process.env.GEMINI_API_KEY || '';
 
